@@ -64,34 +64,51 @@ const News = () => {
               {activeEvents.map((event) => (
                 <article
                   key={event.id}
-                  className="group flex flex-col rounded-2xl border border-amber-300/35 bg-white/[0.07] p-5 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-amber-300/55 hover:bg-white/[0.1]"
+                  className="group grid grid-cols-[auto_minmax(0,1fr)] gap-4 rounded-2xl border border-amber-300/30 bg-white/[0.07] p-4 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-amber-300/50 hover:bg-white/[0.1] sm:p-5"
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-amber-300/40 bg-amber-300/10 text-amber-200">
-                      <FiShield aria-hidden="true" />
+                  <div
+                    className="flex min-w-[4.25rem] flex-col items-center justify-center rounded-xl border border-amber-300/35 bg-amber-300/10 px-2.5 py-3 text-center"
+                    aria-hidden="true"
+                  >
+                    <span className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-amber-200">
+                      {event.monthLabel}
                     </span>
-                    <span
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.14em] ${statusStyles.Upcoming}`}
-                    >
-                      <FiCalendar aria-hidden="true" />
-                      {event.status}
+                    <span className="my-0.5 text-2xl font-extrabold leading-none text-white">
+                      {event.dayLabel}
+                    </span>
+                    <span className="text-[0.65rem] font-semibold tracking-wide text-white/65">
+                      {event.yearLabel}
                     </span>
                   </div>
-                  <h3 className="mt-4 text-base font-semibold leading-snug text-white sm:text-lg">{event.title}</h3>
-                  <p className="mt-2 flex items-center gap-2 text-sm font-semibold text-amber-100">
-                    <FiCalendar className="flex-shrink-0" aria-hidden="true" />
-                    {event.dateLabel}
-                  </p>
-                  {event.timeLabel && (
-                    <p className="mt-1 text-sm font-semibold text-amber-100/90">
-                      Time: {event.timeLabel}
+                  <div className="flex min-w-0 flex-col gap-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.14em] ${statusStyles.Upcoming}`}
+                      >
+                        <FiCalendar aria-hidden="true" />
+                        {event.status}
+                      </span>
+                      <span className="text-xs font-medium text-white/55">{event.dateLabel}</span>
+                    </div>
+                    <h3 className="text-base font-semibold leading-snug text-white sm:text-lg">
+                      {event.shortTitle || event.title}
+                    </h3>
+                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-amber-100">
+                      {event.timeLabel && <span>{event.timeLabel}</span>}
+                      {event.timeLabel && event.location && (
+                        <span className="text-amber-100/50" aria-hidden="true">
+                          ·
+                        </span>
+                      )}
+                      {event.location && (
+                        <span className="inline-flex items-center gap-1.5 font-medium text-white/80">
+                          <FiMapPin className="flex-shrink-0 text-amber-200" aria-hidden="true" />
+                          {event.location}
+                        </span>
+                      )}
                     </p>
-                  )}
-                  <p className="mt-1 flex items-center gap-2 text-sm text-white/80">
-                    <FiMapPin className="flex-shrink-0 text-amber-200" aria-hidden="true" />
-                    {event.location}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-white/75">{event.description}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-white/75">{event.description}</p>
+                  </div>
                 </article>
               ))}
             </div>
@@ -130,10 +147,10 @@ const News = () => {
             <p className="mt-1 text-sm text-white/75">Get in touch to volunteer, partner, or support an upcoming event.</p>
           </div>
           <div className="flex flex-shrink-0 flex-wrap justify-center gap-3">
-            <Link to="/contact" className="btn btn--outline !px-5 !py-2.5 !text-sm">
+            <Link to="/contact" className="btn btn--outline">
               Contact us
             </Link>
-            <Link to="/donate" className="btn btn--gold !px-5 !py-2.5 !text-sm">
+            <Link to="/donate" className="btn btn--gold">
               Donate
             </Link>
           </div>

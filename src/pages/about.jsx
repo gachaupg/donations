@@ -82,7 +82,7 @@ const About = () => {
               Reuben Wairicu by creating lasting impact in the lives of those we serve.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Link to="/programs" className="btn btn--gold !px-5 !py-2.5 !text-sm">
+              <Link to="/programs" className="btn btn--gold">
                 Explore Our Programs
               </Link>
               <ShareButtons
@@ -209,7 +209,7 @@ const About = () => {
                 ))}
               </ul>
               <div className="pt-1">
-                <Link to="/donate" className="btn btn--gold !px-5 !py-2.5 !text-sm">
+                <Link to="/donate" className="btn btn--gold">
                   Support this work
                 </Link>
               </div>
@@ -249,10 +249,10 @@ const About = () => {
               Your support helps us restore hope, strengthen families, and stand with vulnerable people across Kenya.
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-1">
-              <Link to="/donate" className="btn btn--gold !px-5 !py-2.5 !text-sm">
+              <Link to="/donate" className="btn btn--gold">
                 Donate
               </Link>
-              <Link to="/sponsorship" className="btn btn--outline !px-5 !py-2.5 !text-sm">
+              <Link to="/sponsorship" className="btn btn--outline">
                 Become a sponsor
               </Link>
             </div>

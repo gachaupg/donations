@@ -98,10 +98,10 @@ function Contact() {
           <p className="text-lg font-semibold">Thanks for sending your message!</p>
           <p className="text-sm text-white/75">Our team will review it shortly and get back to you.</p>
           <div className="flex flex-wrap justify-center gap-3 pt-1">
-            <button type="button" onClick={() => setSubmitted(false)} className="btn btn--outline !px-5 !py-2.5 !text-sm">
+            <button type="button" onClick={() => setSubmitted(false)} className="btn btn--outline">
               Send another message
             </button>
-            <Link to="/" className="btn btn--gold !px-5 !py-2.5 !text-sm">
+            <Link to="/" className="btn btn--gold">
               Go back home
             </Link>
           </div>
@@ -274,7 +274,7 @@ function Contact() {
             <button
               type="submit"
               disabled={submitting}
-              className="btn btn--gold w-full gap-2 !py-3 !text-sm disabled:cursor-not-allowed disabled:opacity-60"
+              className="btn btn--gold w-full gap-2 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <FiSend aria-hidden="true" />
               {submitting ? 'Sending…' : 'Send message'}

@@ -316,7 +316,7 @@ const Gallery = ({ embedded = false }) => {
               <div className="flex justify-center pt-1">
                 <Link
                   to="/gallery"
-                  className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-5 py-2 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/15"
+                  className="inline-flex items-center justify-center rounded-lg border border-white/25 bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/15"
                 >
                   View full gallery
                 </Link>

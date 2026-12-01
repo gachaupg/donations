@@ -72,7 +72,7 @@ const ExternalLinkIcon = () => (
 );
 
 const primaryButtonClass =
-  'inline-flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:-translate-y-0.5 hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-300';
+  'inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-3.5 py-1.5 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:-translate-y-0.5 hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-300';
 
 export default function SponsorsSection({
   title = 'Our Sponsors',

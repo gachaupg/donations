@@ -67,14 +67,24 @@ const Home = () => {
           <div className="home-events__grid">
             {activeEvents.map((event) => (
               <article key={event.id} className="home-event-card">
-                <span className="home-event-card__badge">Upcoming</span>
-                <h3 className="home-event-card__title">{event.title}</h3>
-                <p className="home-event-card__date">{event.dateLabel}</p>
-                {event.timeLabel && (
-                  <p className="home-event-card__time">Time: {event.timeLabel}</p>
-                )}
-                <p className="home-event-card__location">{event.location}</p>
-                <p className="home-event-card__copy">{event.description}</p>
+                <div className="home-event-card__dateblock" aria-hidden="true">
+                  <span className="home-event-card__month">{event.monthLabel}</span>
+                  <span className="home-event-card__day">{event.dayLabel}</span>
+                  <span className="home-event-card__year">{event.yearLabel}</span>
+                </div>
+                <div className="home-event-card__body">
+                  <div className="home-event-card__topline">
+                    <span className="home-event-card__badge">Upcoming</span>
+                    <span className="home-event-card__fulldate">{event.dateLabel}</span>
+                  </div>
+                  <h3 className="home-event-card__title">{event.shortTitle || event.title}</h3>
+                  <p className="home-event-card__meta">
+                    {event.timeLabel && <span>{event.timeLabel}</span>}
+                    {event.timeLabel && event.location && <span aria-hidden="true">·</span>}
+                    {event.location && <span>{event.location}</span>}
+                  </p>
+                  <p className="home-event-card__copy">{event.description}</p>
+                </div>
               </article>
             ))}
           </div>

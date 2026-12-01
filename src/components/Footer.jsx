@@ -29,13 +29,13 @@ const Footer = () => {
           <div className="flex flex-wrap gap-2">
             <a
               href="/donate"
-              className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#f3d08a] via-[#d4af37] to-[#b8860b] px-4 py-2 text-sm font-semibold text-slate-900 transition hover:brightness-95"
+              className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-[#f3d08a] via-[#d4af37] to-[#b8860b] px-3.5 py-1.5 text-sm font-semibold text-slate-900 transition hover:brightness-95"
             >
               Donate
             </a>
             <a
               href="/contact"
-              className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/15"
+              className="inline-flex items-center justify-center rounded-lg border border-white/20 bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/15"
             >
               Partner with us
             </a>
