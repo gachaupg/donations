@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom';
 import barkay from '../assets/sponsors/barkay.png';
 import diamond from '../assets/sponsors/diamond.png';
 import almondskills from '../assets/sponsors/almondskills.png';
-import twoStars from '../assets/sponsors/2stars.png';
+import twoStarsEntertainment from '../assets/sponsors/2stars-entertainment.jpg';
 import bridgeworks from '../assets/sponsors/bridgeworks-logo.jpg';
 import deliverance from '../assets/sponsors/deliverance.png';
 import safiServices from '../assets/sponsors/safi-services.png';
@@ -42,7 +42,7 @@ const SPONSOR_LOGOS = [
     alt: 'Almond Skills',
     gallery: [almondskillsPrograms],
   },
-  { src: twoStars, alt: 'Two Star DJ' },
+  { src: twoStarsEntertainment, alt: '2 Stars Entertainment' },
   { src: deliverance, alt: 'Deliverance' },
 ];
 
