@@ -68,15 +68,18 @@ header.navbar::after {
 }
 
 .navbar__brand img {
-  height: 64px;
+  height: 68px;
   width: auto;
   object-fit: contain;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 0.2rem;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
   transition: height 0.3s ease, transform 0.3s ease;
 }
 
 .navbar--scrolled .navbar__brand img {
-  height: 54px;
+  height: 56px;
 }
 
 .navbar__brand:hover img {
@@ -222,6 +225,9 @@ header.navbar::after {
 .navbar__mobile-brand img {
   height: clamp(80px, 22vw, 110px);
   width: auto;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 0.25rem;
 }
 
 @media (max-width: 1100px) {

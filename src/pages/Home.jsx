@@ -6,7 +6,7 @@ import heroImage from '../assets/home-hero-collage-2.png';
 import SponsorsSection from '../components/SponsorsSection.jsx';
 import PartnersSection from '../components/PartnersSection.jsx';
 import Programs from './programs';
-import { getActivePrisonMinistryEvents } from '../utils/events';
+import { getActivePrisonMinistryEvents, PRISON_OUTREACH_CAMPAIGN } from '../utils/events';
 
 const Home = () => {
   const { ref: heroRef, inView: heroInView } = useInView({ triggerOnce: true, threshold: 0.2 });
@@ -58,35 +58,48 @@ const Home = () => {
       {activeEvents.length > 0 && (
         <section className="home-events">
           <div className="home-events__header">
-            <p className="home-events__eyebrow">Coming soon</p>
-            <h2 className="home-events__title">Upcoming Prison Ministry Events</h2>
+            <p className="home-events__eyebrow">{PRISON_OUTREACH_CAMPAIGN.eyebrow}</p>
+            <h2 className="home-events__title">{PRISON_OUTREACH_CAMPAIGN.title}</h2>
+            <p className="home-events__theme">Theme: {PRISON_OUTREACH_CAMPAIGN.theme}</p>
             <p className="home-events__copy">
-              Join us for our next visits. Every contribution of time, prayer, or support makes a difference.
+              {PRISON_OUTREACH_CAMPAIGN.tagline} Join us for our next visits. Every contribution of time,
+              prayer, or support makes a difference.
             </p>
           </div>
-          <div className="home-events__grid">
-            {activeEvents.map((event) => (
-              <article key={event.id} className="home-event-card">
-                <div className="home-event-card__dateblock" aria-hidden="true">
-                  <span className="home-event-card__month">{event.monthLabel}</span>
-                  <span className="home-event-card__day">{event.dayLabel}</span>
-                  <span className="home-event-card__year">{event.yearLabel}</span>
-                </div>
-                <div className="home-event-card__body">
-                  <div className="home-event-card__topline">
-                    <span className="home-event-card__badge">Upcoming</span>
-                    <span className="home-event-card__fulldate">{event.dateLabel}</span>
+
+          <div className="home-events__layout">
+            <figure className="home-events__flyer">
+              <img
+                src={PRISON_OUTREACH_CAMPAIGN.flyerSrc}
+                alt={PRISON_OUTREACH_CAMPAIGN.flyerAlt}
+                loading="lazy"
+              />
+            </figure>
+
+            <div className="home-events__grid">
+              {activeEvents.map((event) => (
+                <article key={event.id} className="home-event-card">
+                  <div className="home-event-card__dateblock" aria-hidden="true">
+                    <span className="home-event-card__month">{event.monthLabel}</span>
+                    <span className="home-event-card__day">{event.dayLabel}</span>
+                    <span className="home-event-card__year">{event.yearLabel}</span>
                   </div>
-                  <h3 className="home-event-card__title">{event.shortTitle || event.title}</h3>
-                  <p className="home-event-card__meta">
-                    {event.timeLabel && <span>{event.timeLabel}</span>}
-                    {event.timeLabel && event.location && <span aria-hidden="true">·</span>}
-                    {event.location && <span>{event.location}</span>}
-                  </p>
-                  <p className="home-event-card__copy">{event.description}</p>
-                </div>
-              </article>
-            ))}
+                  <div className="home-event-card__body">
+                    <div className="home-event-card__topline">
+                      <span className="home-event-card__badge">Upcoming</span>
+                      <span className="home-event-card__fulldate">{event.dateLabel}</span>
+                    </div>
+                    <h3 className="home-event-card__title">{event.shortTitle || event.title}</h3>
+                    <p className="home-event-card__meta">
+                      {event.timeLabel && <span>{event.timeLabel}</span>}
+                      {event.timeLabel && event.location && <span aria-hidden="true">·</span>}
+                      {event.location && <span>{event.location}</span>}
+                    </p>
+                    <p className="home-event-card__copy">{event.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
           <div className="home-events__actions">
             <Link to="/news" className="btn btn--gold">
@@ -292,28 +305,28 @@ const Home = () => {
               </p>
               <dl className="mission-meta-panel__dl mission-meta-panel__dl--compact">
                 <div>
-                  <dt>Account name</dt>
-                  <dd>Reuben Wairicu Foundation</dd>
+                  <dt>M-Pesa &amp; Paybill</dt>
+                  <dd className="mission-meta-panel__mono">247247 · Acc 842169</dd>
                 </div>
                 <div>
-                  <dt>Paybill number</dt>
-                  <dd className="mission-meta-panel__mono">247247</dd>
-                </div>
-                <div>
-                  <dt>Account number</dt>
-                  <dd className="mission-meta-panel__mono">842169</dd>
+                  <dt>Notifications</dt>
+                  <dd>0723 237 149 (Milly)</dd>
                 </div>
                 <div>
                   <dt>Bank</dt>
                   <dd>Equity Bank</dd>
                 </div>
                 <div>
-                  <dt>Transaction notifications</dt>
-                  <dd>0723 237 149 (Milly)</dd>
+                  <dt>Account name</dt>
+                  <dd>Reuben Wairicu Foundation</dd>
+                </div>
+                <div>
+                  <dt>Account number</dt>
+                  <dd className="mission-meta-panel__mono">842169</dd>
                 </div>
               </dl>
               <Link to="/donate" className="mission-meta-panel__link mission-meta-panel__link--block">
-                PayPal available
+                Donate options
               </Link>
             </div>
           </div>

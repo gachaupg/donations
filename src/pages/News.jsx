@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { FiCalendar, FiHeart, FiMapPin, FiShield, FiUsers } from 'react-icons/fi';
-import { getActivePrisonMinistryEvents } from '../utils/events';
+import { getActivePrisonMinistryEvents, PRISON_OUTREACH_CAMPAIGN } from '../utils/events';
 
 const ongoingItems = [
   {
@@ -55,10 +55,25 @@ const News = () => {
           <section className="space-y-4">
             <div className="flex flex-wrap items-end justify-between gap-2">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-200">Coming soon</p>
-                <h2 className="mt-1 text-xl font-semibold text-white">Upcoming Prison Ministry Events</h2>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-200">
+                  {PRISON_OUTREACH_CAMPAIGN.eyebrow}
+                </p>
+                <h2 className="mt-1 text-xl font-semibold text-white">{PRISON_OUTREACH_CAMPAIGN.title}</h2>
+                <p className="mt-1 text-sm font-semibold uppercase tracking-[0.04em] text-amber-100/90">
+                  Theme: {PRISON_OUTREACH_CAMPAIGN.theme}
+                </p>
+                <p className="mt-1 text-sm text-white/70">{PRISON_OUTREACH_CAMPAIGN.tagline}</p>
               </div>
             </div>
+
+            <figure className="mx-auto w-full max-w-xl overflow-hidden rounded-2xl border border-amber-300/35 bg-white/[0.06] shadow-[0_18px_40px_rgba(0,0,0,0.28)]">
+              <img
+                src={PRISON_OUTREACH_CAMPAIGN.flyerSrc}
+                alt={PRISON_OUTREACH_CAMPAIGN.flyerAlt}
+                className="block h-auto w-full"
+                loading="lazy"
+              />
+            </figure>
 
             <div className="grid gap-4 md:grid-cols-2">
               {activeEvents.map((event) => (

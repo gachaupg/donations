@@ -11,8 +11,6 @@ import safiServices from '../assets/sponsors/safi-services.png';
 import blessingTransporters from '../assets/sponsors/blessing-transporters.png';
 import millysWellness from '../assets/sponsors/millys-wellness.png';
 import almondskillsPrograms from '../assets/sponsors/almondskills-programs.png';
-import aufricanCateringPoster from '../assets/sponsors/aufrican-catering-poster.png';
-import aufricanCateringPosterTwo from '../assets/sponsors/aufrican-catering-poster-2.png';
 import pgWebDeveloper from '../assets/sponsors/pg-web-developer.svg';
 
 const SPONSOR_LOGOS = [
@@ -44,13 +42,8 @@ const SPONSOR_LOGOS = [
     alt: 'Almond Skills',
     gallery: [almondskillsPrograms],
   },
-  { src: twoStars, alt: '2 Stars' },
+  { src: twoStars, alt: 'Two Star DJ' },
   { src: deliverance, alt: 'Deliverance' },
-  {
-    src: aufricanCateringPoster,
-    alt: 'Aufrican Catering',
-    gallery: [aufricanCateringPoster, aufricanCateringPosterTwo],
-  },
 ];
 
 const ExternalLinkIcon = () => (

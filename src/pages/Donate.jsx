@@ -5,13 +5,16 @@ import PayPalDonate from '../components/PayPalDonate.jsx';
 const Donate = () => {
   return (
     <div className="min-h-[calc(100vh-80px)] py-8 px-4 text-white sm:px-8">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-stretch">
-          <div className="h-full">
-            <PayPalDonate />
-          </div>
-          <DirectTransferSpotlight />
-        </div>
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
+        <header className="space-y-2 text-center sm:text-left">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-amber-200">Support the work</p>
+          <h1 className="text-3xl font-semibold text-white sm:text-4xl">Donate</h1>
+          <p className="max-w-2xl text-sm text-white/75 sm:text-base">
+            Give through M-Pesa / Paybill, bank transfer, or PayPal. Every gift restores hope.
+          </p>
+        </header>
+
+        <DonationChannels />
 
         <div className="rounded-[24px] border border-slate-200 bg-slate-50 p-5">
           <p className="text-xs uppercase tracking-[0.4em] text-emerald-600">How to give</p>
@@ -23,7 +26,7 @@ const Donate = () => {
               </span>
               <div>
                 <p className="font-semibold text-slate-900">Choose your channel</p>
-                <p>Pick PayPal for a quick card payment or bank transfer for a fee-free gift.</p>
+                <p>Start with M-Pesa / Paybill, or use bank details or PayPal.</p>
               </div>
             </li>
             <li className="flex gap-3 rounded-2xl border border-slate-200 bg-white p-4">
@@ -32,7 +35,7 @@ const Donate = () => {
               </span>
               <div>
                 <p className="font-semibold text-slate-900">Send your contribution</p>
-                <p>Complete your PayPal checkout or confirm the bank details before approving the transfer.</p>
+                <p>Complete the transfer or PayPal checkout using the verified details above.</p>
               </div>
             </li>
             <li className="flex gap-3 rounded-2xl border border-slate-200 bg-white p-4">
@@ -62,27 +65,25 @@ const Donate = () => {
 
 export default Donate;
 
-const DirectTransferSpotlight = () => {
-  const [copiedKey, setCopiedKey] = useState('');
+const CopyRow = ({ label, value, fieldKey, copiedKey, onCopy }) => (
+  <div className="flex w-full flex-col gap-2 border-b border-slate-200 py-3 last:border-b-0 last:pb-0 first:pt-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+    <div className="min-w-0 flex-1">
+      <dt className="text-[10px] font-semibold uppercase tracking-[0.28em] text-slate-500">{label}</dt>
+      <dd className="mt-1 text-base font-semibold text-slate-900 break-words">{value}</dd>
+    </div>
+    <button
+      type="button"
+      onClick={() => onCopy(value, fieldKey)}
+      className="inline-flex shrink-0 items-center gap-2 self-end rounded-lg border border-slate-200 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-600 transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700 sm:self-auto"
+    >
+      <FiCopy className="text-sm" />
+      {copiedKey === fieldKey ? 'Copied!' : 'Copy'}
+    </button>
+  </div>
+);
 
-  const transferSections = useMemo(
-    () => [
-      {
-        id: 'kenya',
-        label: 'Kenya Support',
-        headline: 'Reuben Wairicu Foundation — Equity Bank',
-        description: 'For Financial Support. Thanking you in advance.',
-        fields: [
-          { key: 'accountNameKe', label: 'Account name', value: 'Reuben Wairicu Foundation' },
-          { key: 'paybillKe', label: 'Paybill number', value: '247247' },
-          { key: 'accountKe', label: 'Account number', value: '842169' },
-          { key: 'bankKe', label: 'Bank', value: 'Equity Bank' },
-          { key: 'mpesaKe', label: 'Transaction notifications', value: '0723 237 149 (Milly)' },
-        ],
-      },
-    ],
-    []
-  );
+const DonationChannels = () => {
+  const [copiedKey, setCopiedKey] = useState('');
 
   const handleCopy = useCallback((text, key) => {
     navigator.clipboard
@@ -96,72 +97,88 @@ const DirectTransferSpotlight = () => {
       });
   }, []);
 
+  const sections = useMemo(
+    () => [
+      {
+        id: 'mpesa-paybill',
+        step: '1 · M-Pesa & Paybill',
+        title: 'M-Pesa & Paybill',
+        description: 'Lipa na M-Pesa using Paybill, then confirm with Milly.',
+        fields: [
+          { key: 'paybillNumber', label: 'Paybill number', value: '247247' },
+          { key: 'paybillAccount', label: 'Account number', value: '842169' },
+          { key: 'mpesaPhone', label: 'M-Pesa / notifications', value: '0723 237 149 (Milly)' },
+          { key: 'mpesaName', label: 'Account name', value: 'Reuben Wairicu Foundation' },
+        ],
+      },
+      {
+        id: 'bank',
+        step: '2 · Bank details',
+        title: 'Bank details',
+        description: 'Direct deposit to Equity Bank.',
+        fields: [
+          { key: 'bankName', label: 'Bank', value: 'Equity Bank' },
+          { key: 'accountName', label: 'Account name', value: 'Reuben Wairicu Foundation' },
+          { key: 'accountNumber', label: 'Account number', value: '842169' },
+        ],
+      },
+    ],
+    []
+  );
+
   return (
-    <section className="flex h-full flex-col rounded-[24px] border border-slate-200 bg-white p-5 sm:p-7">
-      <div className="space-y-2">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-emerald-600">
-          Manual payments
-        </p>
-        <h2 className="text-2xl font-semibold text-slate-900 sm:text-[2.1rem]">Direct bank deposit</h2>
-        <p className="text-sm text-slate-600">
-          Use the verified details below for a fee-free transfer. Funds land quickly and move right to urgent
-          programs.
-        </p>
-      </div>
-
-      <div className="mt-6 grid w-full gap-5">
-        {transferSections.map((section) => (
-          <div key={section.id} className="w-full space-y-4">
-            <div className="space-y-2">
-              <div>
-                <p className="text-[10px] uppercase tracking-[0.3em] text-emerald-600">{section.label}</p>
-                <p className="text-base font-semibold text-slate-900">{section.headline}</p>
-              </div>
-              {section.description && <p className="text-sm text-slate-600">{section.description}</p>}
-            </div>
-            <dl className="w-full divide-y divide-slate-200 text-sm text-slate-600">
-              {section.fields.map((field) => {
-                const fieldKey = `${section.id}-${field.key}`;
-                return (
-                  <div
-                    key={field.key}
-                    className="flex w-full flex-col gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-8"
-                  >
-                    <div className="flex-1">
-                      <dt className="text-[10px] font-semibold uppercase tracking-[0.28em] text-slate-500">
-                        {field.label}
-                      </dt>
-                      <dd className="mt-2 text-lg font-semibold text-slate-900">{field.value}</dd>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => handleCopy(field.value, fieldKey)}
-                      className="inline-flex items-center gap-2 self-end rounded-full border border-slate-200 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-600 transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700 sm:self-auto"
-                    >
-                      <FiCopy className="text-sm" />
-                      {copiedKey === fieldKey ? 'Copied!' : 'Copy'}
-                    </button>
-                  </div>
-                );
-              })}
-            </dl>
+    <div className="grid gap-5 lg:grid-cols-3 lg:items-stretch">
+      {sections.map((section) => (
+        <section
+          key={section.id}
+          className="flex h-full flex-col rounded-[24px] border border-slate-200 bg-white p-5 sm:p-6"
+        >
+          <div className="space-y-2">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-emerald-600">
+              {section.step}
+            </p>
+            <h2 className="text-xl font-semibold text-slate-900 sm:text-2xl">{section.title}</h2>
+            <p className="text-sm text-slate-600">{section.description}</p>
           </div>
-        ))}
-      </div>
+          <dl className="mt-4 w-full flex-1 text-sm text-slate-600">
+            {section.fields.map((field) => (
+              <CopyRow
+                key={field.key}
+                label={field.label}
+                value={field.value}
+                fieldKey={`${section.id}-${field.key}`}
+                copiedKey={copiedKey}
+                onCopy={handleCopy}
+              />
+            ))}
+          </dl>
+          <p className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
+            After sending, email confirmation to{' '}
+            <a
+              href="mailto:reubenwairicufoundation@gmail.com"
+              className="font-semibold text-emerald-700 underline decoration-dotted underline-offset-4"
+            >
+              reubenwairicufoundation@gmail.com
+            </a>
+            .
+          </p>
+        </section>
+      ))}
 
-      <div className="mt-6 space-y-4 text-sm text-slate-600">
-        <p>Use the verified account details above to send a secure manual transfer to the foundation.</p>
-        <p className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-600">
-          After sending a transfer, please email your confirmation to{' '}
-          <a
-            href="mailto:reubenwairicufoundation@gmail.com"
-            className="font-semibold text-emerald-700 underline decoration-dotted underline-offset-4"
-          >
-            reubenwairicufoundation@gmail.com
-          </a>{' '}
-          so we can acknowledge your gift promptly.
-        </p>
-      </div>
-    </section>
+      <section className="flex h-full flex-col rounded-[24px] border border-slate-200 bg-white p-5 sm:p-6">
+        <div className="space-y-2">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-emerald-600">
+            3 · PayPal
+          </p>
+          <h2 className="text-xl font-semibold text-slate-900 sm:text-2xl">PayPal</h2>
+          <p className="text-sm text-slate-600">
+            Prefer card or international giving? Donate securely with PayPal.
+          </p>
+        </div>
+        <div className="mt-4 flex-1">
+          <PayPalDonate embedded />
+        </div>
+      </section>
+    </div>
   );
 };

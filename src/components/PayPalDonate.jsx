@@ -8,7 +8,7 @@ const FALLBACK_APP_NAME = 'donations';
 const FALLBACK_SECRET_KEY =
   'ELyhX1BpJCMtYHqTvwDg_s8F-kOXIkQF7SnOMLBudyBBVvRU694VQ57goncR7pKA7HhVtsmk4ZcwaBwW';
 
-const PayPalDonate = () => {
+const PayPalDonate = ({ embedded = false }) => {
   const envClientId = import.meta.env.VITE_PAYPAL_CLIENT_ID;
   const envAppName = import.meta.env.VITE_PAYPAL_APP_NAME;
   const envSecretKey = import.meta.env.VITE_PAYPAL_SECRET_KEY;
@@ -397,15 +397,23 @@ const PayPalDonate = () => {
   }, [secretKey]);
 
   return (
-    <div className="rounded-[28px] border border-emerald-100 bg-white/95 p-5 shadow-xl shadow-emerald-500/5 sm:p-6">
-      <header className="mb-5 space-y-1 text-center">
-        <h3 className="text-xl font-semibold text-slate-900 sm:text-[1.35rem]">Donate Securely with PayPal</h3>
-        <p className="text-xs text-slate-500 sm:text-sm">
-          Every contribution helps us extend critical support to vulnerable communities.
-        </p>
-      </header>
+    <div
+      className={
+        embedded
+          ? 'bg-transparent'
+          : 'rounded-[28px] border border-emerald-100 bg-white/95 p-5 shadow-xl shadow-emerald-500/5 sm:p-6'
+      }
+    >
+      {!embedded && (
+        <header className="mb-5 space-y-1 text-center">
+          <h3 className="text-xl font-semibold text-slate-900 sm:text-[1.35rem]">Donate Securely with PayPal</h3>
+          <p className="text-xs text-slate-500 sm:text-sm">
+            Every contribution helps us extend critical support to vulnerable communities.
+          </p>
+        </header>
+      )}
 
-      <div className="mb-5 grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,170px)] sm:items-center">
+      <div className={`mb-5 grid gap-4 ${embedded ? '' : 'sm:grid-cols-[minmax(0,1fr)_minmax(0,170px)] sm:items-center'}`}>
         <div className="space-y-2">
           <label className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
             Donation amount (AUD)
@@ -419,23 +427,19 @@ const PayPalDonate = () => {
             className="w-full rounded-xl border border-slate-300 px-4 py-3 text-base font-semibold text-slate-800 outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100"
             placeholder="25.00"
           />
-      {usingFallbackClientId && (
-        <p className="text-[11px] text-slate-400">
-          Using bundled live credentials for testing. Move these keys into secure environment variables before deploying.
-        </p>
-      )}
+          {usingFallbackClientId && (
+            <p className="text-[11px] text-slate-400">
+              Using bundled live credentials for testing. Move these keys into secure environment variables before deploying.
+            </p>
+          )}
         </div>
-        <div className="flex flex-wrap gap-2 text-[11px] text-slate-500">
-          <span className="rounded-full border border-slate-200 px-3 py-0.5">
-            Secure checkout
-          </span>
-          <span className="rounded-full border border-slate-200 px-3 py-0.5">
-            Instant confirmation
-          </span>
-          <span className="rounded-full border border-slate-200 px-3 py-0.5">
-            Tax deductible
-          </span>
-        </div>
+        {!embedded && (
+          <div className="flex flex-wrap gap-2 text-[11px] text-slate-500">
+            <span className="rounded-full border border-slate-200 px-3 py-0.5">Secure checkout</span>
+            <span className="rounded-full border border-slate-200 px-3 py-0.5">Instant confirmation</span>
+            <span className="rounded-full border border-slate-200 px-3 py-0.5">Tax deductible</span>
+          </div>
+        )}
       </div>
 
       {error && (

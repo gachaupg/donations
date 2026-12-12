@@ -1,7 +1,19 @@
+import outreachFlyer from '../assets/christmas-prisons-outreach-kitale-flyer.jpg';
+
+export const PRISON_OUTREACH_CAMPAIGN = {
+  eyebrow: 'Christmas & New Year',
+  title: 'Prisons Outreach — Kitale',
+  theme: 'Giving Hope, Sharing Love, Touching Hearts',
+  tagline: 'Two Dates, One Mission!',
+  flyerSrc: outreachFlyer,
+  flyerAlt:
+    'Christmas and New Year Prisons Outreach Kitale flyer with visit dates for Kitale Women Prison and Kitale Men Prison',
+};
+
 export const UPCOMING_PRISON_MINISTRY_EVENTS = [
   {
     id: 'kitale-women-2026-12-17',
-    title: 'Prison Ministry — Kitale Women Prison',
+    title: 'Christmas & New Year Prisons Outreach — Kitale Women Prison',
     shortTitle: 'Kitale Women Prison',
     dateLabel: '17th Dec 2026',
     dateISO: '2026-12-17',
@@ -16,7 +28,7 @@ export const UPCOMING_PRISON_MINISTRY_EVENTS = [
   },
   {
     id: 'kitale-men-2027-01-02',
-    title: 'Prison Ministry — Kitale Men Prison',
+    title: 'Christmas & New Year Prisons Outreach — Kitale Men Prison',
     shortTitle: 'Kitale Men Prison',
     dateLabel: '2nd Jan 2027',
     dateISO: '2027-01-02',
